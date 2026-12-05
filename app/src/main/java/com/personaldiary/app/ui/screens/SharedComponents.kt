@@ -78,12 +78,12 @@ fun GlassCard(
 ) {
     val isDark = LocalIsDarkTheme.current
     val container = tintColor ?: if (isDark) {
-        Color(0xA61E293B)
+        Color(0xD90E1321)
     } else {
         Color(0xC2FFFFFF)
     }
     val border = if (isDark) {
-        Color(0x2EFFFFFF)
+        Color(0x17FFFFFF)
     } else {
         Color(0x99FFFFFF)
     }
@@ -109,7 +109,6 @@ fun MonthSelectorBar(
     onOpenNotesTodo: () -> Unit,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
-    onExportCsv: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     GlassCard(
@@ -149,9 +148,6 @@ fun MonthSelectorBar(
                         imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
                         contentDescription = if (isDarkTheme) "Switch to Light Theme" else "Switch to Dark Theme"
                     )
-                }
-                IconButton(onClick = onExportCsv) {
-                    Icon(Icons.Default.Share, contentDescription = "Export CSV")
                 }
             }
         }

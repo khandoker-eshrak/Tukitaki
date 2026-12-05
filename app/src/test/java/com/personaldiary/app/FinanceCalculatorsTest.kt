@@ -53,11 +53,17 @@ class FinanceCalculatorsTest {
             SavingsEntryEntity(goalId = 1L, type = SavingsEntryType.WITHDRAWAL, amount = 1000.0, dateEpochDay = 20004L)
         )
 
-        val summary = FinanceCalculators.summarizeMonth(transactions, savings)
+        val loans = listOf(
+            LoanEntity(type = LoanType.GIVEN, personName = "Rahim", amount = 2000.0, paidAmount = 500.0, dateEpochDay = 20000L),
+            LoanEntity(type = LoanType.TAKEN, personName = "Karim", amount = 1200.0, paidAmount = 200.0, dateEpochDay = 20001L)
+        )
+
+        val summary = FinanceCalculators.summarizeMonth(transactions, savings, loans)
 
         assertEquals(25000.0, summary.totalEarnings, 0.01)
         assertEquals(5000.0, summary.totalExpenses, 0.01)
-        assertEquals(20000.0, summary.netBalance, 0.01)
+        // Base (20000) - netSavings (5000) + toRepay (1000) - toReceive (1500) = 14500
+        assertEquals(14500.0, summary.netBalance, 0.01)
         assertEquals(5000.0, summary.monthlyNetSavings, 0.01)
         assertEquals(20.0, summary.savingsRatePercent, 0.01)
 

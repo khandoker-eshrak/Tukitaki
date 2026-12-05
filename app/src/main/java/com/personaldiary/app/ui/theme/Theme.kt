@@ -50,19 +50,19 @@ private val LightColors = lightColorScheme(
 private val DarkColors = darkColorScheme(
     primary = BrandIndigo,
     onPrimary = BrandNavy,
-    primaryContainer = Color(0xCC282F59),
-    onPrimaryContainer = Color(0xFFF1F5FF),
+    primaryContainer = Color(0xCC12172B),
+    onPrimaryContainer = Color(0xFFEFF3FF),
     secondary = BrandMint,
     onSecondary = BrandNavy,
-    secondaryContainer = Color(0xCC1E3A3F),
+    secondaryContainer = Color(0xCC0F2229),
     onSecondaryContainer = Color(0xFFDFFBF1),
     tertiary = BrandCoral,
-    background = BrandNavy,
-    surface = Color(0xB323284A),
-    surfaceVariant = Color(0x992D335B),
+    background = Color(0xFF060810),
+    surface = Color(0xD90C101C),
+    surfaceVariant = Color(0xB3151A2B),
     onBackground = Color(0xFFF8FAFC),
     onSurface = Color(0xFFF8FAFC),
-    onSurfaceVariant = Color(0xFFCBD5E1),
+    onSurfaceVariant = Color(0xFF94A3B8),
     error = BrandCoral
 )
 
@@ -89,9 +89,9 @@ fun GlassBackground(
     val brush = if (darkTheme) {
         Brush.verticalGradient(
             colors = listOf(
-                BrandNavy,
-                Color(0xFF141830),
-                Color(0xFF21274A)
+                Color(0xFF05070E),
+                Color(0xFF090D18),
+                Color(0xFF0E1322)
             )
         )
     } else {

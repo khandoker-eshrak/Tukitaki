@@ -101,7 +101,11 @@ class MainViewModel(private val repository: DiaryRepository) : ViewModel() {
             meals = monthData.meals,
             todayMeal = globalData.todayMeal ?: MealEntryEntity(dateEpochDay = todayEpochDay),
             messCashEntries = monthData.messCash,
-            financialSummary = FinanceCalculators.summarizeMonth(monthData.transactions, monthData.monthSavings),
+            financialSummary = FinanceCalculators.summarizeMonth(
+                monthData.transactions,
+                monthData.monthSavings,
+                globalData.loans
+            ),
             messSummary = FinanceCalculators.summarizeMessMonth(monthData.meals, monthData.messCash),
             savingsGoals = globalData.goals,
             allSavingsEntries = globalData.allSavings,

@@ -45,7 +45,8 @@ data class LoanSummary(
 object FinanceCalculators {
     fun summarizeMonth(
         transactions: List<TransactionEntity>,
-        savingsEntries: List<SavingsEntryEntity>
+        savingsEntries: List<SavingsEntryEntity>,
+        loans: List<LoanEntity> = emptyList()
     ): MonthlyFinancialSummary {
         var earnings = 0.0
         var expenses = 0.0
@@ -75,6 +76,11 @@ object FinanceCalculators {
             }
         }
 
+        val loanSummary = summarizeLoans(loans)
+        // Taking a loan adds cash (+totalToRepay); giving a loan reduces cash (-totalToReceive);
+        // depositing to savings moves cash out (-netSavings); withdrawing brings cash back (+).
+        val mergedNetBalance = (earnings - expenses) - netSavings + loanSummary.totalToRepay - loanSummary.totalToReceive
+
         val breakdown = categoryTotals.entries
             .sortedByDescending { it.value }
             .map { (category, amount) ->
@@ -95,7 +101,7 @@ object FinanceCalculators {
         return MonthlyFinancialSummary(
             totalEarnings = earnings,
             totalExpenses = expenses,
-            netBalance = earnings - expenses,
+            netBalance = mergedNetBalance,
             monthlyNetSavings = netSavings,
             savingsRatePercent = savingsRate,
             expenseBreakdown = breakdown,
